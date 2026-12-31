@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -16,6 +17,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.mysticagit.memoryhouse.ui.BrowserScreen
 import com.mysticagit.memoryhouse.ui.BrowserViewModel
+import com.mysticagit.memoryhouse.ui.NoticeDialog
 import com.mysticagit.memoryhouse.ui.PinScreen
 import com.mysticagit.memoryhouse.ui.SetupRequiredScreen
 import com.mysticagit.memoryhouse.ui.ViewerScreen
@@ -51,12 +53,26 @@ private fun AlbumRoot(app: MemoryHouseApp) {
     var albumIndex by remember { mutableIntStateOf(LOCKED) }
     val album = Config.albums.getOrNull(albumIndex)
 
+    // 시작 안내 팝업. 앱을 실행할 때마다 한 번 뜨고, 닫은 뒤에는 앨범을 잠갔다 돌아와도 다시 뜨지 않는다.
+    // "오늘은 그만보기" 를 누른 날에는 처음부터 띄우지 않는다.
+    val noticeSnooze = remember { NoticeSnooze(app) }
+    var showNotice by remember { mutableStateOf(!noticeSnooze.isSnoozedToday()) }
+
     val exitOnDoubleBack = rememberExitOnDoubleBack()
 
     if (album == null) {
         // 잠금 화면에서 백키를 누르면 앱 종료로 이어지므로 여기서도 한 번 확인한다.
         BackHandler { exitOnDoubleBack() }
         PinScreen(onUnlocked = { unlocked -> albumIndex = Config.albums.indexOf(unlocked) })
+        if (showNotice) {
+            NoticeDialog(
+                onConfirm = { showNotice = false },
+                onSnoozeToday = {
+                    noticeSnooze.snoozeToday()
+                    showNotice = false
+                },
+            )
+        }
         return
     }
 
