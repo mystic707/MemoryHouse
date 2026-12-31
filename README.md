@@ -243,14 +243,14 @@ python3 tools/icon/build_icons.py
 버전은 저장소 루트의 [`version.properties`](version.properties) **한 곳에서만** 관리한다.
 
 ```properties
-versionName=1.0.0
-versionCode=1
+versionName=1.1.0
+versionCode=2
 ```
 
 이 값이 `build.gradle.kts` 를 거쳐 APK 의 `versionName`/`versionCode` 와 `BuildConfig` 로 함께
 들어가므로, 화면에 보이는 버전과 APK 에 찍힌 버전이 어긋날 일이 없다.
 화면에서는 [`AppInfo`](app/src/main/java/com/mysticagit/memoryhouse/AppInfo.kt) 를 통해 읽는다
-(`AppInfo.displayVersion` → `"v1.0.0"`, 잠금 화면 하단에 표시).
+(`AppInfo.displayVersion` → `"v1.1.0"`, 잠금 화면 하단에 표시).
 
 배포할 때는 `versionCode` 를 1 씩 올린다.
 
