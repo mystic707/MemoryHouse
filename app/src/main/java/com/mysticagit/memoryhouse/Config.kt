@@ -29,6 +29,13 @@ object Config {
 
     const val PIN_LENGTH = 4
 
+    /** 시작 안내 팝업에 보여주는 Drive 공유 링크(뷰어 권한). */
+    const val NOTICE_DRIVE_URL =
+        "https://drive.google.com/drive/folders/1wxZd3VX_If795ps90BECODAXxcs2TYk8?usp=sharing"
+
+    /** 설치 가이드에 안내하는, 초대받을 Google 계정을 보낼 메일 주소. */
+    const val NOTICE_CONTACT_EMAIL = "mystic0707@gmail.com"
+
     /** 목록 API 주소. 기본값은 실제 Drive 이고, UI 확인용 모의 서버로만 바꾼다. */
     val apiBaseUrl: String = BuildConfig.DRIVE_API_BASE_URL
 
